@@ -1,0 +1,12 @@
+{
+  "appId": "com.music.toolbox",
+  "appName": "音乐学习工具箱",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#f6f4ef",
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

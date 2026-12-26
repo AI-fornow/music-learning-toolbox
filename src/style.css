@@ -1,0 +1,262 @@
+/* 全局基础样式：移动端优先 + 安全区域适配 */
+
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-soft: #fbfaf7;
+  --ink: #1d2433;
+  --ink-soft: #5b6478;
+  --line: #e4dfd4;
+  --brand: #3b5bdb;
+  --brand-soft: #eaeefb;
+  --ok: #2f9e6f;
+  --ok-soft: #e6f6ee;
+  --warn: #c2410c;
+  --warn-soft: #fdeee4;
+  --pend: #a16207;
+  --pend-soft: #fdf6e3;
+  --radius: 16px;
+  --shadow: 0 8px 24px rgba(29, 36, 51, 0.06);
+  --nav-height: 62px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(800px 420px at 10% -8%, #eef1ff 0%, transparent 62%),
+    radial-gradient(700px 380px at 100% 0%, #fdf3e7 0%, transparent 58%),
+    var(--bg);
+  color: var(--ink);
+  font-family: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+button:active {
+  transform: scale(0.985);
+}
+
+/* ---------- 卡片 ---------- */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.card-head h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: #f3f1ea;
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+/* ---------- 表单区 ---------- */
+
+.field + .field {
+  margin-top: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #f4f2ec;
+  border-radius: 12px;
+}
+
+.seg-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  padding: 8px 4px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(59, 91, 219, 0.12);
+}
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+  min-height: 46px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 16px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-primary:active {
+  background: #2f4cc4;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- 答案按钮 ---------- */
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+  gap: 8px;
+}
+
+.option-btn {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 10px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.option-btn.selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* ---------- 反馈区 ---------- */
+
+.feedback {
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 13px;
+  background: #f5f3ee;
+  color: var(--ink-soft);
+}
+
+.feedback.correct {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.feedback.wrong {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.feedback.pending {
+  background: var(--pend-soft);
+  color: var(--pend);
+}
+
+/* ---------- 空状态 ---------- */
+
+.empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 112px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-size: 12px;
+  text-align: center;
+  padding: 16px;
+}
+
+.empty-box strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+/* 桌面/平板：仅放大间距，导航仍保持底部 */
+@media (min-width: 760px) {
+  body {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .option-btn {
+    font-size: 17px;
+  }
+}
